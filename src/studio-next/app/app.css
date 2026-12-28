@@ -1,0 +1,31 @@
+.studio-app-wait,
+.studio-app-about {
+  padding: 2rem 1rem;
+}
+.studio-app-about {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.studio-app-foot {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+.studio-beta-gate {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+  line-height: 1.5;
+}
+.studio-beta-gate button {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  font: inherit;
+  font-weight: 700;
+}
+.studio-beta-gate a,
+.studio-app-about a,
+.sb a[href='/about'] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

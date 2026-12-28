@@ -1,0 +1,35 @@
+/* The effects bench. Colours and sizes are the tokens of ../mock/blocks.css. */
+.sb.fxb {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  padding: var(--pad);
+  box-sizing: border-box;
+}
+.fxb h1 { font-family: var(--display); font-size: 22px; margin: 0 0 4px; }
+.fxb h2 { font-family: var(--display); font-size: 16px; }
+.fxb-note { color: var(--sd-dim); margin: 0 0 16px; }
+.fxb-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 12px; }
+.fxb [hidden] { display: none !important; }
+.fxb label { display: grid; gap: 4px; color: var(--sd-muted); min-width: 0; }
+.fxb select, .fxb input, .fxb button {
+  font: inherit;
+  color: var(--sd-text);
+  background: var(--sd-control);
+  border: 1px solid var(--sd-line);
+  border-radius: var(--sd-control-radius);
+  min-height: var(--sd-hit);
+  padding: 0 10px;
+  max-width: 100%;
+}
+.fxb input[type='range'] { padding: 0; accent-color: var(--sd-primary); }
+.fxb input[type='number'] { width: 90px; }
+.fxb button[aria-pressed='true'] { background: var(--sd-selected); color: var(--sd-bg); }
+.fxb :focus-visible { outline: 2px solid var(--sd-primary); outline-offset: 2px; }
+.fxb canvas { display: block; width: 100%; max-width: 720px; height: auto; background: var(--sd-surface); border-radius: var(--sd-radius); }
+.fxb-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+.fxb dl { display: grid; grid-template-columns: max-content max-content; gap: 2px 16px; font-variant-numeric: tabular-nums; }
+.fxb dd { margin: 0; text-align: right; }
+@media (max-width: 699px), (max-height: 499px) {
+  .fxb { --sd-hit: 44px; --pad: 14px; }
+}

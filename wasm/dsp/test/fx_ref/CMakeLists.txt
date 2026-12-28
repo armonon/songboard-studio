@@ -1,0 +1,10 @@
+# Built by ../fx_ref.sh, which sets SUITE, JUCE_DIR, DESKTOP and FX.
+cmake_minimum_required(VERSION 3.22)
+project(fxref VERSION 1.0 LANGUAGES C CXX OBJC OBJCXX)
+set(CMAKE_CXX_STANDARD 17)
+add_subdirectory(${JUCE_DIR} juce EXCLUDE_FROM_ALL)
+juce_add_console_app(fxref)
+target_sources(fxref PRIVATE ref.cpp ${FX}/wasm/dsp/src/fx_rack.cpp)
+target_include_directories(fxref PRIVATE ${SUITE}/core/include ${FX}/wasm/dsp/src ${FX}/wasm/dsp/test ${DESKTOP})
+target_compile_definitions(fxref PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+target_link_libraries(fxref PRIVATE juce::juce_audio_processors juce::juce_audio_basics juce::juce_dsp juce::juce_recommended_config_flags)

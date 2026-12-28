@@ -1,0 +1,158 @@
+[
+ {
+  "type": 20,
+  "id": "amp",
+  "name": "Amp",
+  "params": [
+   {
+    "id": "voice",
+    "name": "Amp",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "def": 0,
+    "kind": "choice",
+    "choices": "Clean|Crunch|Lead|Bass"
+   },
+   {
+    "id": "gain",
+    "name": "Gain",
+    "unit": "",
+    "min": 0,
+    "max": 10,
+    "def": 4
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "unit": "",
+    "min": 0,
+    "max": 10,
+    "def": 5
+   },
+   {
+    "id": "middle",
+    "name": "Middle",
+    "unit": "",
+    "min": 0,
+    "max": 10,
+    "def": 5
+   },
+   {
+    "id": "treble",
+    "name": "Treble",
+    "unit": "",
+    "min": 0,
+    "max": 10,
+    "def": 5
+   },
+   {
+    "id": "bright",
+    "name": "Bright",
+    "unit": "",
+    "min": 0,
+    "max": 10,
+    "def": 5
+   },
+   {
+    "id": "output",
+    "name": "Output",
+    "unit": "dB",
+    "min": -24,
+    "max": 12,
+    "def": 0
+   }
+  ],
+  "readings": [],
+  "presets": [
+   {
+    "name": "Clean",
+    "values": "voice=0,gain=4,bass=5,middle=5,treble=6,bright=6"
+   },
+   {
+    "name": "Crunch",
+    "values": "voice=1,gain=5,bass=5,middle=6,treble=6,bright=5"
+   },
+   {
+    "name": "Lead",
+    "values": "voice=2,gain=6,bass=4,middle=7,treble=6,bright=5"
+   },
+   {
+    "name": "Bass",
+    "values": "voice=3,gain=4,bass=6,middle=5,treble=4,bright=4"
+   }
+  ],
+  "latency": 32
+ },
+ {
+  "type": 21,
+  "id": "cabinet",
+  "name": "Cabinet",
+  "params": [
+   {
+    "id": "type",
+    "name": "Cabinet",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "def": 0,
+    "kind": "choice",
+    "choices": "Small open|Two speakers|Big closed|Bass"
+   },
+   {
+    "id": "mic",
+    "name": "Microphone",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "def": 0.35
+   },
+   {
+    "id": "lowCut",
+    "name": "Low cut",
+    "unit": "Hz",
+    "min": 20,
+    "max": 300,
+    "def": 20,
+    "log": true
+   },
+   {
+    "id": "highCut",
+    "name": "High cut",
+    "unit": "Hz",
+    "min": 2000,
+    "max": 16000,
+    "def": 16000,
+    "log": true
+   },
+   {
+    "id": "output",
+    "name": "Output",
+    "unit": "dB",
+    "min": -24,
+    "max": 12,
+    "def": 0
+   }
+  ],
+  "readings": [],
+  "presets": [
+   {
+    "name": "Small open",
+    "values": "type=0,mic=0.35"
+   },
+   {
+    "name": "Two speakers",
+    "values": "type=1,mic=0.4"
+   },
+   {
+    "name": "Big closed",
+    "values": "type=2,mic=0.3"
+   },
+   {
+    "name": "Bass",
+    "values": "type=3,mic=0.5"
+   }
+  ],
+  "latency": 0
+ }
+]

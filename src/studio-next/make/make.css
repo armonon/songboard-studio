@@ -1,0 +1,37 @@
+/* What Make adds to the design lock's stylesheet: the things a still picture does not need. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+.sb {
+  position: relative;
+  height: 100%;
+  user-select: none;
+}
+.sb-pad:disabled,
+.sb-rollnote:disabled {
+  cursor: default;
+}
+.sb-pad:disabled {
+  outline: 1px dashed var(--sd-dim);
+  outline-offset: -1px;
+  background: transparent;
+  color: var(--sd-dim);
+}
+.sb-cut {
+  cursor: ew-resize;
+}
+.sb-cut::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -8px;
+  width: 14px;
+}
+.sb-menu .sb-swing {
+  width: 100%;
+  flex: none;
+}

@@ -1,0 +1,17 @@
+/* What a working page needs beyond the approved pictures' stylesheet. */
+span.sb-read {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sb-effect input,
+.sb-menu .sb-search {
+  font: inherit;
+}
+
+/* A long usual name ("pitch correction") wraps between its words, never inside one. */
+.sb-effect-head .sb-usual {
+  overflow-wrap: normal;
+  min-width: min-content;
+}

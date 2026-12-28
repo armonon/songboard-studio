@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Effects bench</title>
+  </head>
+  <body>
+    <main class="sb fxb">
+      <h1>Effects bench</h1>
+      <p class="fxb-note">A developer page: hear one effect of the rack at a time. It is not a product screen.</p>
+      <div class="fxb-row">
+        <label>Effect <select id="effect"></select></label>
+        <label>Preset <select id="preset"></select></label>
+        <label>Sound
+          <select id="source">
+            <option value="made">Made-up loop (voice-like tone, thumps, noise)</option>
+            <option value="clicks">Clicks</option>
+            <option value="file">A file from this computer</option>
+          </select>
+        </label>
+        <label id="file-label" hidden>File <input id="file" type="file" accept="audio/*" /></label>
+        <label>Tempo (BPM) <input id="bpm" type="number" min="40" max="240" value="100" /></label>
+      </div>
+      <div class="fxb-row">
+        <button id="play" type="button" aria-pressed="false">Play</button>
+        <button id="bypass" type="button" aria-pressed="false">Bypass: off</button>
+        <span id="status" role="status">Stopped</span>
+      </div>
+      <canvas id="curve" width="720" height="200" role="img" aria-label="EQ curve in dB" hidden></canvas>
+      <div id="controls" class="fxb-controls"></div>
+      <h2 id="readings-title">Readings</h2>
+      <dl id="readings" aria-labelledby="readings-title"></dl>
+    </main>
+    <script type="module" src="./bench.js"></script>
+  </body>
+</html>

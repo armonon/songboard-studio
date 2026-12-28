@@ -1,0 +1,72 @@
+# 30 FMAK songs: the port's key beside the screens' current guess (analyzeAutoKey, 48 kHz mono), same song by song.
+# The port's audio is decoded at the rate of each block. Times were taken under a load of 20 to 200: not to be relied on.
+
+## port decoded at 44100 Hz
+key | FMA 112314: Cloudkicker - Chameleon | is C# minor | port Ab minor fifth | current Ab minor fifth
+key | FMA 112315: Cloudkicker - Digital Lightning | is F# major | port F# major right | current F# major right
+key | FMA 112316: Cloudkicker - Hassan | is D minor | port D minor right | current D minor right
+key | FMA 112318: Cloudkicker - Sky Guide | is D minor | port D minor right | current F major relative
+key | FMA 112369: Avaren - Precipice | is G minor | port C minor fifth | current Eb major wrong
+key | FMA 115663: The Mind Orchestra - Nomad | is E minor | port B minor fifth | current E minor right
+key | FMA 115664: The Mind Orchestra - God-Sauce | is Eb minor | port Eb minor right | current Eb minor right
+key | FMA 115665: The Mind Orchestra - Vibe Merchant | is Eb major | port D major semitone | current D major semitone
+key | FMA 115666: The Mind Orchestra - Devoured by the Comfort Zone | is D minor | port D minor right | current D minor right
+key | FMA 115667: The Mind Orchestra - Little Spirit | is A major | port A major right | current A minor parallel
+key | FMA 115668: The Mind Orchestra - Healing Transformation | is G minor | port F# minor semitone | current F# minor semitone
+key | FMA 115669: The Mind Orchestra - Respect Then Love (then can get) | is A minor | port A major parallel | current A minor right
+key | FMA 115670: The Mind Orchestra - Changes In Mind | is A minor | port A major parallel | current A minor right
+key | FMA 115671: The Mind Orchestra - Spirit Walk | is C major | port C major right | current C major right
+key | FMA 115672: The Mind Orchestra - Enjoy the Nature (it's nice) | is C major | port G major fifth | current C major right
+key | FMA 115673: The Mind Orchestra - Blossom Trees | is D major | port D major right | current D major right
+key | FMA 115674: The Mind Orchestra - The Minoan | is G major | port G major right | current G major right
+key | FMA 115675: The Mind Orchestra - Let The Sunshine In | is G major | port G major right | current G major right
+key | FMA 115676: The Mind Orchestra - F-HAristo | is E minor | port E minor right | current E minor right
+key | FMA 115677: The Mind Orchestra - Silver Face | is G major | port G major right | current G major right
+key | FMA 115678: The Mind Orchestra - Cloudflower | is G major | port G major right | current G major right
+key | FMA 115679: The Mind Orchestra - Moonlight | is D minor | port D minor right | current D minor right
+key | FMA 115680: The Mind Orchestra - Seagull | is D minor | port D minor right | current D minor right
+key | FMA 115681: The Mind Orchestra - Our Friends | is Ab minor | port Ab major parallel | current Ab minor right
+key | FMA 121207: Gianluca Sgalambro - Keep On Breathing | is C major | port D minor wrong | current D minor wrong
+key | FMA 121208: Gianluca Sgalambro - Loving Simon | is A minor | port A major parallel | current A minor right
+key | FMA 121209: Gianluca Sgalambro - Revelations | is C minor | port C minor right | current C minor right
+key | FMA 121213: Gianluca Sgalambro - Gabriel Flying | is Eb minor | port Eb minor right | current Eb minor right
+key | FMA 121216: Gianluca Sgalambro - The Father's Name | is C major | port C major right | current C major right
+key | FMA 123563: The First Class - No Worries | is G major | port G major right | current G major right
+KEY port {"right":19,"relative":0,"parallel":4,"fifth":4,"semitone":2,"wrong":1,"none":0}
+KEY current {"right":23,"relative":1,"parallel":1,"fifth":1,"semitone":2,"wrong":2,"none":0}
+right by the port only: 2; by the current guess only: 6
+
+## port decoded at 48000 Hz
+key | FMA 112314: Cloudkicker - Chameleon | is C# minor | port Ab minor fifth | current Ab minor fifth
+key | FMA 112315: Cloudkicker - Digital Lightning | is F# major | port F# major right | current F# major right
+key | FMA 112316: Cloudkicker - Hassan | is D minor | port D minor right | current D minor right
+key | FMA 112318: Cloudkicker - Sky Guide | is D minor | port D minor right | current F major relative
+key | FMA 112369: Avaren - Precipice | is G minor | port C minor fifth | current Eb major wrong
+key | FMA 115663: The Mind Orchestra - Nomad | is E minor | port E minor right | current E minor right
+key | FMA 115664: The Mind Orchestra - God-Sauce | is Eb minor | port Eb minor right | current Eb minor right
+key | FMA 115665: The Mind Orchestra - Vibe Merchant | is Eb major | port D major semitone | current D major semitone
+key | FMA 115666: The Mind Orchestra - Devoured by the Comfort Zone | is D minor | port D minor right | current D minor right
+key | FMA 115667: The Mind Orchestra - Little Spirit | is A major | port A major right | current A minor parallel
+key | FMA 115668: The Mind Orchestra - Healing Transformation | is G minor | port F# minor semitone | current F# minor semitone
+key | FMA 115669: The Mind Orchestra - Respect Then Love (then can get) | is A minor | port A major parallel | current A minor right
+key | FMA 115670: The Mind Orchestra - Changes In Mind | is A minor | port A major parallel | current A minor right
+key | FMA 115671: The Mind Orchestra - Spirit Walk | is C major | port C major right | current C major right
+key | FMA 115672: The Mind Orchestra - Enjoy the Nature (it's nice) | is C major | port G major fifth | current C major right
+key | FMA 115673: The Mind Orchestra - Blossom Trees | is D major | port D major right | current D major right
+key | FMA 115674: The Mind Orchestra - The Minoan | is G major | port G major right | current G major right
+key | FMA 115675: The Mind Orchestra - Let The Sunshine In | is G major | port G major right | current G major right
+key | FMA 115676: The Mind Orchestra - F-HAristo | is E minor | port E minor right | current E minor right
+key | FMA 115677: The Mind Orchestra - Silver Face | is G major | port G major right | current G major right
+key | FMA 115678: The Mind Orchestra - Cloudflower | is G major | port G major right | current G major right
+key | FMA 115679: The Mind Orchestra - Moonlight | is D minor | port D minor right | current D minor right
+key | FMA 115680: The Mind Orchestra - Seagull | is D minor | port D minor right | current D minor right
+key | FMA 115681: The Mind Orchestra - Our Friends | is Ab minor | port Ab major parallel | current Ab minor right
+key | FMA 121207: Gianluca Sgalambro - Keep On Breathing | is C major | port D minor wrong | current D minor wrong
+key | FMA 121208: Gianluca Sgalambro - Loving Simon | is A minor | port A major parallel | current A minor right
+key | FMA 121209: Gianluca Sgalambro - Revelations | is C minor | port C minor right | current C minor right
+key | FMA 121213: Gianluca Sgalambro - Gabriel Flying | is Eb minor | port Eb minor right | current Eb minor right
+key | FMA 121216: Gianluca Sgalambro - The Father's Name | is C major | port C major right | current C major right
+key | FMA 123563: The First Class - No Worries | is G major | port G major right | current G major right
+KEY port {"right":20,"relative":0,"parallel":4,"fifth":3,"semitone":2,"wrong":1,"none":0}
+KEY current {"right":23,"relative":1,"parallel":1,"fifth":1,"semitone":2,"wrong":2,"none":0}
+right by the port only: 2; by the current guess only: 5

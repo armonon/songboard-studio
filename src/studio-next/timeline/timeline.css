@@ -1,0 +1,176 @@
+/* The canvas timeline, on top of the Blocks classes it borrows from
+   mock/blocks.css (tools row, track heads, handles, playhead). Tokens only. */
+
+.sbt {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+/* Holds the keys after a press on the canvas; nothing to see. */
+.sbt:focus {
+  outline: none;
+}
+.sbt-body {
+  --sbt-sections: 26px;
+  --sbt-ruler: 22px;
+}
+.sbt .sbt-body {
+  overflow: hidden;
+}
+.sbt-grid {
+  display: flex;
+  flex: 0 1 auto;
+  min-height: 120px;
+}
+.sbt-heads {
+  display: flex;
+  flex-direction: column;
+  width: var(--head);
+  flex: none;
+  box-sizing: border-box;
+}
+/* Clips the list at the ruler and lets the focus ring of a head stay whole. */
+.sbt-clip {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sbt-headlist {
+  position: relative;
+}
+.sbt-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.sbt-head.is-take {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 0;
+}
+.sbt-take-name {
+  flex: 1;
+  min-width: 0;
+  padding-left: 22px;
+  font: 700 13px var(--display);
+}
+.sbt-head.is-take .sb-btn {
+  height: 100%;
+  min-height: 0;
+  padding: 0 12px;
+}
+.sbt-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.sbt-canvas {
+  position: absolute;
+  top: -4px;
+  left: -16px;
+}
+/* The song's end can sit at the edge: the canvas spare there must not scroll the page. */
+.sbt-playhead {
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.sbt-chosen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.sbt-chosen .sb-handle {
+  pointer-events: auto;
+  touch-action: none;
+}
+.sbt-scroll {
+  position: relative;
+  flex: none;
+}
+.sbt-scroll span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 4px;
+  background: var(--sd-line);
+  touch-action: none;
+}
+.sbt-scroll.is-x {
+  height: 8px;
+  margin: 4px 0 0 var(--head);
+}
+.sbt-scroll.is-x span {
+  height: 8px;
+}
+.sbt-scroll.is-y {
+  position: absolute;
+  right: -12px;
+  bottom: 0;
+  width: 8px;
+}
+.sbt-scroll.is-y span {
+  width: 8px;
+}
+.sbt-snap {
+  position: relative;
+}
+.sbt-snap select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font: 700 14px var(--body);
+}
+.sbt-snap:focus-within .sb-btn {
+  outline: 3px solid var(--sd-text);
+  outline-offset: 2px;
+}
+/* Read and reached, not seen: the canvas shows where the focus is. */
+.sbt-mirror {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A section's new name, typed over it. */
+.sbt-rename {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 2px solid var(--sd-text);
+  border-radius: var(--sd-control-radius);
+  background: var(--sd-bg);
+  color: var(--sd-text);
+  font: 700 12.5px var(--display);
+  z-index: 3;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.sbt.is-live .sbt-playhead {
+  background: var(--sd-record);
+}
+/* The scroll bar's room under the tracks is the gap above the hints. */
+.sbt .sb-arrange-foot {
+  padding-top: 0;
+}
+@media (max-width: 1199px) {
+  .sbt-body {
+    --sbt-sections: 22px;
+    --sbt-ruler: 18px;
+  }
+}

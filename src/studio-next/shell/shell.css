@@ -1,0 +1,68 @@
+/* What the shell adds to the design lock's blocks. */
+
+/* A way to start that is not built: outlined, muted words, the drawing faded. */
+.sb .sb-tile:disabled {
+  background: transparent;
+  border: 1px dashed var(--sd-dim);
+  color: var(--sd-dim);
+  cursor: default;
+}
+.sb .sb-tile:disabled .sb-art {
+  opacity: 0.35;
+}
+.sb .sb-tile:disabled .sb-tile-words {
+  background: transparent;
+}
+.sb-notbuilt {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pad);
+  text-align: center;
+}
+.sb-notbuilt h1 {
+  font: 800 22px/1.2 var(--display);
+}
+/* The studio build wraps every page in the main site's frame. The shell takes the window. */
+.sb-app-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+.sb .sb-name {
+  width: 100%;
+  min-height: var(--sd-control-height);
+  padding: 0 12px;
+  border: 2px solid var(--sd-primary);
+  border-radius: var(--sd-control-radius);
+  font: inherit;
+  background: var(--sd-bg);
+  color: var(--sd-text);
+}
+/* A file's name can be longer than a track's head. */
+.sb .sb-track-words {
+  min-width: 0;
+}
+.sb .sb-track-words > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb .sb-tempos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The Library's drawer: its foot, and what it says after a deletion. */
+.sb-drawer-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sb-drawer-said {
+  align-items: center;
+  justify-content: space-between;
+}

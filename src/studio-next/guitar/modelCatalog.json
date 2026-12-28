@@ -1,0 +1,48 @@
+[
+ {
+  "type": 22,
+  "id": "model",
+  "name": "Amp model",
+  "params": [
+   {
+    "id": "input",
+    "name": "Input",
+    "unit": "dB",
+    "min": -24,
+    "max": 24,
+    "def": 0
+   },
+   {
+    "id": "output",
+    "name": "Output",
+    "unit": "dB",
+    "min": -24,
+    "max": 12,
+    "def": 0
+   },
+   {
+    "id": "evenLevel",
+    "name": "Even level",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "def": 1,
+    "kind": "toggle"
+   }
+  ],
+  "readings": [
+   "loaded",
+   "modelRate",
+   "suitsRate",
+   "failed",
+   "warming",
+   "noSpare"
+  ],
+  "presets": [
+   {
+    "name": "As it is",
+    "values": "input=0,output=0,evenLevel=1"
+   }
+  ]
+ }
+]

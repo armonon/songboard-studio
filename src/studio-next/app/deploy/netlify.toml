@@ -1,0 +1,38 @@
+# Config for a SECOND Netlify site: the studio on its own origin. NOT in use, nothing deployed.
+# The repository root netlify.toml (the live site) is unchanged and does not read this file.
+# To use it, create the site and set its "package directory" to src/studio-next/app/deploy.
+
+[build]
+  command = "npx vite build --config vite.config.studio.js"
+  publish = ".local-data/studio-dist"
+  # No builds until the owner decides to publish the studio (see LICENSE-STUDIO-PROPOSAL.md).
+  ignore = "exit 0"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Embedder-Policy = "require-corp"
+    Cross-Origin-Resource-Policy = "same-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+    Permissions-Policy = "microphone=(self), midi=(self), cross-origin-isolated=(self), camera=(), geolocation=(), payment=(), usb=()"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
