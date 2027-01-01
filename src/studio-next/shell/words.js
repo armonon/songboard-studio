@@ -5,6 +5,8 @@ import { W as LOCKED, fill } from '../mock/words.js';
 
 export const PENDING = {
   betaLine: 'Beta: projects stay in this browser only. Save a copy as a file to keep one safe.',
+  mayBeErased:
+    'This browser may erase projects if the disk fills up. Save a copy of any you want to keep.',
   aboutLink: 'About and source code',
   tightKit: 'Tight',
   dustyKit: 'Dusty',
@@ -34,7 +36,7 @@ export const PENDING = {
   saveFailed: 'Changes could not be saved on this device.',
   openFailed: 'That project could not be opened.',
   demoName: 'Demo song',
-  demoHint: 'A demo song, ready to play. One press and it plays.',
+  demoHint: 'Two songs, ready to mix by stem.',
   noVersions: 'No earlier version yet',
   noVersionsHint: 'One is kept as you work.',
   copyName: '{} (copy)',

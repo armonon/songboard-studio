@@ -11,21 +11,28 @@
   text-align: center;
   font-size: 0.8rem;
 }
-.studio-beta-gate {
+.studio-beta-gate,
+.studio-app-crash {
   max-width: 34rem;
   margin: 0 auto;
   padding: 4rem 1.25rem;
   line-height: 1.5;
 }
-.studio-beta-gate button {
+.studio-beta-gate button,
+.studio-app-crash button {
   min-height: 44px;
   padding: 0 1.25rem;
   font: inherit;
   font-weight: 700;
 }
 .studio-beta-gate a,
+.studio-app-crash a,
 .studio-app-about a,
 .sb a[href='/about'] {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+.studio-app-crash pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

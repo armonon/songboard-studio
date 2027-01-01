@@ -413,3 +413,10 @@ export const undo = (h) =>
 
 export const redo = (h) =>
   h.future.length ? { past: [...h.past, h.now], now: h.future[0], future: h.future.slice(1) } : h;
+
+// Live clip settings stay on the block, so all edits pass through shell history.
+export const setLiveBlock = (project, id, fields) =>
+  mapBlocks(project, new Set([id]), (b) => {
+    if (!b.live) return b;
+    return { ...b, live: { ...b.live, ...fields } };
+  });

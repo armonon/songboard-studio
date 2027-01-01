@@ -1,3 +1,4 @@
+import { LiveControls } from './LiveControls.jsx';
 // The canvas timeline. It holds no project and plays no sound: it draws what it
 // is given and hands back each edit as a new project.
 //
@@ -34,7 +35,7 @@ import {
   clamp,
 } from './grid.js';
 import * as edit from './model.js';
-import { layoutRows, headerHeight, hitTest, blocksInBox, PART_BARS } from './layout.js';
+import { layoutRows, headerHeight, hitTest, blocksInBox, PART_BARS, ROW_GAP } from './layout.js';
 import { drawTimeline, readTheme, blockName } from './draw.js';
 import { createPeaksCache, indexedDbStore } from './peaksCache.js';
 import { secondsOf } from './sources.js';
@@ -72,6 +73,11 @@ const readMetrics = (element) => {
     ruler: px('--sbt-ruler', 22),
   };
 };
+
+// A live set: a recording of Play, with a row for each stem of each song.
+const isSet = (project) => project.tracks.some((t) => t.blocks.some((b) => b.live));
+const endOf = (b) => b.start + b.length;
+const LOW_ROW = 38; // the row of a short window, in blocks.css
 
 export default function Timeline(props) {
   const {
@@ -244,8 +250,11 @@ export default function Timeline(props) {
     const layout = layoutOf(shown);
     const size = sizeFor(shown);
     if (!L.view.pxPerBeat) {
-      const bars = Math.min(shown.lengthBeats, 16 * shown.beatsPerBar);
-      L.view = { pxPerBeat: L.size.width / bars, scrollBeat: 0, scrollY: 0 };
+      // A set that was played opens with the whole recording in view.
+      const beats = isSet(shown)
+        ? Math.max(shown.beatsPerBar, ...shown.tracks.flatMap((t) => t.blocks.map(endOf)))
+        : Math.min(shown.lengthBeats, 16 * shown.beatsPerBar);
+      L.view = { pxPerBeat: L.size.width / beats, scrollBeat: 0, scrollY: 0 };
     }
     L.view = fitView(L.view, size);
     const started = performance.now();
@@ -332,6 +341,12 @@ export default function Timeline(props) {
       canvas.style.height = `${height + 8}px`;
       L.theme = readTheme(rootRef.current);
       const next = readMetrics(stageRef.current);
+      const { project: shown } = state.current;
+      if (isSet(shown)) {
+        // Twelve rows for three songs: lower ones, so that more of the set is seen at once.
+        const each = Math.floor((height - headerHeight(next)) / shown.tracks.length) - ROW_GAP;
+        next.row = Math.min(next.row, Math.max(LOW_ROW, each));
+      }
       setMetrics((old) => (Object.keys(next).every((k) => old[k] === next[k]) ? old : next));
       redraw();
     };
@@ -1189,20 +1204,24 @@ export default function Timeline(props) {
         </div>
       </section>
 
-      <div className="sb-arrange-foot">
-        <p>{W.arrangeHint}</p>
-        {pattern && (
-          <p>
-            <Data>
-              {fill(
-                W.patternLine,
-                pattern.track.name,
-                Math.round(edit.timesRepeated(pattern.block))
-              )}
-            </Data>
-          </p>
-        )}
-      </div>
+      {only?.block.live ? (
+        <LiveControls key={only.block.id} clip={only.block} project={project} apply={apply} />
+      ) : (
+        <div className="sb-arrange-foot">
+          <p>{W.arrangeHint}</p>
+          {pattern && (
+            <p>
+              <Data>
+                {fill(
+                  W.patternLine,
+                  pattern.track.name,
+                  Math.round(edit.timesRepeated(pattern.block))
+                )}
+              </Data>
+            </p>
+          )}
+        </div>
+      )}
 
       <Mirror
         project={project}

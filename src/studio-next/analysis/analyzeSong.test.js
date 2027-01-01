@@ -62,3 +62,21 @@ describe('analyzeSong', () => {
     await expect(analyzeSong(clicks(100, 2), { makeWorker: failing })).rejects.toThrow('no room');
   });
 });
+
+it('transfers only a disposable mix, keeping original channels and drum takes usable', async () => {
+  const drums = [new Float32Array([0.25, 0.5])];
+  const makeWorker = () => ({
+    terminate() {},
+    postMessage(data, transfer) {
+      const received = structuredClone(data, { transfer });
+      this.onmessage({ data: { result: received.channels[0][0] } });
+    },
+  });
+  const mix = new Float32Array([0.125, 0.25]);
+  const buffer = { numberOfChannels: 1, sampleRate: 48000, getChannelData: () => mix };
+  expect(await analyzeSong(buffer, { drums, makeWorker })).toBe(0.125);
+  expect(mix.byteLength).toBe(8);
+  expect(await analyzeSong(buffer, { drums, makeWorker, transferChannels: true })).toBe(0.125);
+  expect(mix.byteLength).toBe(0);
+  expect(drums[0][0]).toBe(0.25);
+});

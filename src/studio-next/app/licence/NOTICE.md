@@ -85,3 +85,9 @@ build is missing from this list. The built NOTICE.txt ends with each package's l
    ThirdPartyNotices.txt is not in the npm package and is not included here.
 4. **Stem separation model** (not in the online beta): the licence of the weights says nothing about
    rights in the music they were trained on (plan section 9, item 4).
+
+## Live song player
+
+Rubber Band Library 3.3.0, GPL v2 or later, compiled into sattari-deck.wasm.
+Source, licence and attribution in wasm/dsp/vendor/rubberband/ (COPYING and SOURCE.md).
+Build with bash wasm/dsp/test/deck_build.sh wasm.

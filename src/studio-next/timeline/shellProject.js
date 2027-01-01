@@ -123,7 +123,7 @@ const takeShape = (id, take, seconds) => {
   return { ...made, id };
 };
 
-const recordedTrack = (track, kept, sources, bpb, barSeconds) => {
+const recordedTrack = (track, kept, sources, bpb, barSeconds, bpm) => {
   const id = recordId(track.id);
   const runs = segments(track).map(({ take, from, to }, i) => {
     const sourceId = `${id}:take${take.n}`;
@@ -150,7 +150,19 @@ const recordedTrack = (track, kept, sources, bpb, barSeconds) => {
     lane: id,
     muted: Boolean(track.mute),
     solo: Boolean(track.solo),
-    blocks: kept && kept.of === pickOf(track) ? kept.blocks.map((b) => ({ ...b, lane: id })) : runs,
+    blocks:
+      kept && kept.of === pickOf(track)
+        ? kept.blocks.map((b) =>
+            b.live
+              ? {
+                  ...b,
+                  lane: id,
+                  offset: (b.offset * b.live.offsetTempo) / bpm,
+                  live: { ...b.live, offsetTempo: bpm },
+                }
+              : { ...b, lane: id }
+          )
+        : runs,
   };
 };
 
@@ -237,7 +249,11 @@ export const fromShell = (doc, assets = {}) => {
   ];
   const follows = beat && edited.make.length < made.tracks.length;
   const round = follows || !(edited.make.length + edited.takes.length) ? loop : bpb;
-  const songBeats = Math.max(round, Math.ceil(Math.max(0, ...played) / round - 1e-9) * round);
+  const live = recorded.some((t) => t.live);
+  const songBeats =
+    live && !beat
+      ? Math.max(1 / 64, ...played)
+      : Math.max(round, Math.ceil(Math.max(0, ...played) / round - 1e-9) * round);
   const least = Math.max(LEAST_BARS * bpb, own.lengthBeats ?? 0, songBeats, ...ends);
   const unit = own.lengthBeats ? bpb : loop;
   const lengthBeats = Math.ceil(least / unit - 1e-9) * unit;
@@ -274,7 +290,9 @@ export const fromShell = (doc, assets = {}) => {
     };
   });
   const tracks = [
-    ...recorded.map((t) => recordedTrack(t, own.takes?.[t.id], sources, bpb, barSeconds)),
+    ...recorded.map((t) =>
+      recordedTrack(t, own.takes?.[t.id], sources, bpb, barSeconds, doc.tempoMap[0].bpm)
+    ),
     ...makeTracks,
   ];
   for (const track of audio) {

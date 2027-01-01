@@ -141,6 +141,30 @@ const drawBlock = (ctx, args, b, stem, y, h, chosen, focused) => {
     colour: theme.text,
   });
 
+  if (b.live?.points.length) {
+    const rate = 48000;
+    const shift = b.live.pos - (b.offset * rate * b.live.offsetTempo) / b.live.initial;
+    const toX = (at) => x + ((((at + shift) / rate) * b.live.initial) / 60) * view.pxPerBeat;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, y, right - left, h);
+    ctx.clip();
+    ctx.beginPath();
+    let level = y + h - 4;
+    for (const p of b.live.points) {
+      ctx.lineTo(toX(p.at), level);
+      level = y + h - 4 - Math.min(1, p.gain) * (h - 8);
+      ctx.lineTo(toX(p.at + p.glide), level);
+    }
+    ctx.lineTo(right, level);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = theme.bg;
+    ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = theme.text;
+    ctx.stroke();
+    ctx.restore();
+  }
   ctx.strokeStyle = theme.text;
   if (b.repeat > 0) {
     ctx.lineWidth = 2;

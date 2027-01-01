@@ -7,6 +7,7 @@ import { renderSources } from '../mix/makeSources.js';
 import { heardTracks, resample, songSources } from '../mix/songSources.js';
 import { createTakeStore } from '../record/takeStore.js';
 import { toMake } from '../shell/document.js';
+import { liveSources } from '../live/project.js';
 import { arrangedSong } from './arranged.js';
 
 /** The audio of the takes that are heard, at the mix's rate. Null until all are read. */
@@ -77,11 +78,53 @@ export function useArrangedSound(doc) {
     ],
     (name, value) => (name === 'peaks' ? undefined : value)
   );
+  const live = record?.tracks.some((t) => t.live);
+  const cache = useRef(new Map());
+  const [ready, setReady] = useState(null);
+  const request = useMemo(
+    () => (live && buffers ? { buffers, record, arranged, bpm } : null),
+    // The string includes source identities, block positions and all automation.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [live, buffers, takes, bpm]
+  );
+  useEffect(() => {
+    if (!request) return;
+    let cancelled = false;
+    liveSources(
+      request.record,
+      request.arranged,
+      request.buffers,
+      request.bpm,
+      cache.current,
+      undefined,
+      () => cancelled
+    ).then(
+      (value) => {
+        if (!cancelled) setReady({ request, value });
+      },
+      () => {
+        if (!cancelled) setReady({ request, error: true });
+      }
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [request]);
   const sources = useMemo(
-    () => made && buffers && songSources(made, record, buffers, { bpm, rate: RATE, arranged }),
+    () => {
+      if (!made || !buffers) return null;
+      if (!live) return songSources(made, record, buffers, { bpm, rate: RATE, arranged });
+      if (ready?.request !== request || !ready.value) return null;
+      const rest = { ...record, tracks: record.tracks.filter((t) => !t.live) };
+      return { ...songSources(made, rest, buffers, { bpm, rate: RATE, arranged }), ...ready.value };
+    },
     // `takes` stands for `record` and `arranged`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [made, buffers, takes, bpm]
+    [made, buffers, takes, bpm, live, request, ready]
   );
-  return { sources, failed, arranged };
+  return {
+    sources,
+    failed: failed || Boolean(request && ready?.request === request && ready.error),
+    arranged,
+  };
 }

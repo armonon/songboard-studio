@@ -238,6 +238,9 @@ export default defineConfig({
     __SENTRY_DEBUG__: false,
     'import.meta.env.VITE_STUDIO': 'true',
     'import.meta.env.VITE_STUDIO_BETA': String(beta),
+    'import.meta.env.VITE_LIVE_SPLIT': JSON.stringify(
+      !beta && process.env.VITE_LIVE_SPLIT === '1' ? '1' : '0'
+    ),
     'import.meta.env.VITE_STUDIO_VERSION': JSON.stringify(beta ? version() : ''),
   },
   resolve: {

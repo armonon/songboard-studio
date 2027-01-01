@@ -1,6 +1,7 @@
 // The open project, its undo history and its saving. Screens read `state` and call the
 // actions; nothing else writes projects.
 import { holdOpen } from '../cloud/locks.js';
+import { askToKeep } from './keepStorage.js';
 import { migrate, newDocument, readable } from './document.js';
 import { change, redo, startHistory, undo } from './history.js';
 
@@ -62,6 +63,7 @@ export function createSession(
 
   function apply(history) {
     if (history === state.history) return;
+    askToKeep();
     set({ history });
     keep(history);
   }
@@ -120,7 +122,10 @@ export function createSession(
     for (let n = 2; wanted && taken.has(wanted); n += 1) wanted = `${name} ${n}`;
     for (let n = 1; !wanted; n += 1) if (!taken.has(`${word} ${n}`)) wanted = `${word} ${n}`;
     let doc = newDocument({ ...options, id: newId(), name: wanted });
-    if (make) doc = await make(doc);
+    if (make) {
+      askToKeep();
+      doc = await make(doc);
+    }
     show(startHistory(doc), 0);
     keep(state.history);
     await writing;
@@ -128,6 +133,7 @@ export function createSession(
 
   /** `doc` as a new project of its own, open. */
   async function copy(doc, name) {
+    askToKeep();
     await writing;
     const taken = new Set((await store.list()).map((d) => d.name));
     let wanted = name;

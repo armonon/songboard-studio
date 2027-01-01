@@ -12,13 +12,15 @@
 export function analyzeSong(
   buffer,
   {
+    drums,
+    transferChannels = false,
     makeWorker = () =>
       new Worker(new URL('./analysis.worker.js', import.meta.url), { type: 'module' }),
   } = {}
 ) {
-  // Copies, so that the caller's audio is not taken from it.
+  // Live can surrender its temporary mono mix. Always retain the editable stems.
   const channels = Array.from({ length: Math.min(2, buffer.numberOfChannels) }, (_, c) =>
-    buffer.getChannelData(c).slice()
+    transferChannels ? buffer.getChannelData(c) : buffer.getChannelData(c).slice()
   );
   return new Promise((resolve, reject) => {
     const worker = makeWorker();
@@ -29,9 +31,15 @@ export function analyzeSong(
     worker.onmessage = ({ data }) =>
       data.error ? done(reject, new Error(data.error)) : done(resolve, data.result);
     worker.onerror = (event) => done(reject, new Error(event.message || 'The analysis stopped.'));
+    const percussion = drums?.map((channel) => channel.slice());
     worker.postMessage(
-      { id: 1, channels, sampleRate: buffer.sampleRate },
-      channels.map((data) => data.buffer)
+      {
+        id: 1,
+        channels,
+        sampleRate: buffer.sampleRate,
+        ...(percussion ? { drums: percussion } : {}),
+      },
+      channels.concat(percussion || []).map((data) => data.buffer)
     );
   });
 }

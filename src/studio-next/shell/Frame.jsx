@@ -83,11 +83,11 @@ export function Header({
             <button
               type="button"
               className="sb-btn sb-btn-clear sb-read"
-              aria-label={fill(W.tempoValue, tempo)}
+              aria-label={fill(W.tempoValue, +tempo.toFixed(1))}
               onClick={onTap}
             >
               <small>{W.tempo}</small>
-              <strong>{tempo}</strong>
+              <strong>{+tempo.toFixed(1)}</strong>
             </button>
             <Button className="sb-nudge" spoken={W.tempoUp} onClick={() => onTempo(tempo + 1)}>
               +
@@ -101,7 +101,8 @@ export function Header({
             className="sb-btn sb-btn-clear sb-read sb-keyread"
             aria-haspopup="listbox"
             aria-label={fill(W.keyValue, keyName)}
-            onClick={(event) => onKeyMenu(event.currentTarget)}
+            disabled={!onKeyMenu}
+            onClick={(event) => onKeyMenu?.(event.currentTarget)}
           >
             <small>{W.key}</small>
             <strong>{keyName}</strong>

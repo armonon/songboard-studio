@@ -409,3 +409,20 @@ Under `nam/eigen/`:
 | `unsupported/Eigen/FFT`                                       | `63d0fa615248291e` |
 | `unsupported/Eigen/src/FFT/InternalHeaderCheck.h`             | `684d28eb7a1f275e` |
 | `unsupported/Eigen/src/FFT/kissfft_impl.h`                    | `0ca4dc01f1246b9e` |
+
+## Rubber Band Library (chat E1, live mixing, 2026-12-26)
+
+Not from the plug-in suite. Used only by the song player of live mixing (`wasm/dsp/src/deck_*`),
+which is built on its own (`wasm/dsp/test/deck_build.sh`) and is not part of the engine's build.
+
+|               |                                                                                                                                                                              |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Folder here   | `vendor/rubberband/` (75 files: `COPYING`, `rubberband/`, `src/`), plus `SOURCE.md`                                                                                          |
+| What          | Rubber Band Library 3.3.0, Particular Programs Ltd                                                                                                                           |
+| Copied from   | `StemDeck-iPhone/third_party/rubberband` on this Mac; that repository was at `76ac41b`                                                                                       |
+| Licence       | GNU GPL version 2 or any later version (`vendor/rubberband/COPYING`); a commercial licence is sold separately                                                                |
+| Edited        | Nothing. Left out: `src/jni/`, `src/test/`, `src/rubberband-c.cpp`, `single/`                                                                                                |
+| Wrapper fixes | In `wasm/dsp/src/deck_rubberband.cpp`: built-in FFT and plain sine and cosine on every platform; a memory pool behind the library's `malloc` and `free`                      |
+| Open          | The licence point: a browser build that contains this is distribution under the GPL. The owner has not yet confirmed it against the studio's AGPLv3. Nothing ships it today. |
+
+Details and the checksum of the copy: `vendor/rubberband/SOURCE.md`.

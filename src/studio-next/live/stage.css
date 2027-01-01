@@ -1,0 +1,453 @@
+.sb.lv {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px;
+  overflow: auto;
+}
+.lv .sb-header {
+  flex: none;
+  padding-inline: 0;
+}
+.lv-grid,
+.lv-levels {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) clamp(168px, 16vw, 232px);
+}
+.lv-grid.lv-spare {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.6fr) clamp(168px, 16vw, 232px);
+}
+.lv-grid {
+  flex: 1;
+  min-height: 335px;
+}
+.lv-deck,
+.lv-grid aside,
+.lv-import,
+.lv-import form,
+.lv-levels label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.lv-grid aside {
+  grid-column: 4;
+  grid-row: 1;
+  justify-content: center;
+}
+.lv-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.lv-title,
+.lv-row input[type='range'] {
+  flex: 1;
+  min-width: 0;
+}
+.lv-title h2 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 800 19px var(--display);
+  margin: 0;
+}
+.lv :is(.lv-grid, .lv-arrange, footer) button,
+.lv-import > label,
+.lv select {
+  font: 700 14px var(--display);
+  padding: 10px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  background: var(--sd-well);
+  color: var(--sd-text);
+}
+.lv :is(.lv-grid, .lv-arrange, footer) button:is(.lv-play, [aria-pressed='true']),
+.lv footer {
+  background: var(--sd-text);
+  color: var(--sd-bg);
+}
+.lv button.lv-play {
+  width: 48px;
+  height: 48px;
+}
+.lv button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.lv button:focus-visible,
+.lv-import label:focus-within {
+  outline: 3px solid var(--sd-block-drm);
+}
+.lv-import {
+  flex: 1;
+  border: 2px dashed var(--sd-line);
+  padding: 14px;
+  justify-content: center;
+  overflow: auto;
+}
+.lv-import > label {
+  position: relative;
+  text-align: center;
+}
+.lv-import input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.lv-import form label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lv select {
+  max-width: 70%;
+}
+.lv-blocks {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 120px;
+}
+.lv .lv-blocks button {
+  display: flex;
+  flex: 1 1 84px;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  font-size: clamp(13px, 1.35vw, 21px);
+  padding: 9px;
+}
+.lv .lv-blocks button[aria-pressed='true'] {
+  color: var(--sd-text);
+}
+.lv .lv-blocks button[aria-pressed='false'] {
+  background: var(--sd-bg);
+  color: var(--sd-muted);
+  box-shadow: inset 0 0 0 2px var(--sd-line);
+}
+.lv-wave {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 1px;
+  width: 100%;
+  padding: 8px 0;
+}
+.lv-wave i {
+  background: currentColor;
+  flex: 1;
+}
+.lv-levels {
+  grid-template-columns: 1fr;
+  font-weight: 700;
+}
+.lv-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.lv-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.lv .lv-grid .lv-pair button {
+  font-size: 13px;
+  padding: 9px 4px;
+}
+.lv .lv-grid .lv-match {
+  padding: 14px 8px;
+  font-size: 16px;
+}
+.lv-drop {
+  position: fixed;
+  inset: 12px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--sd-text);
+  border-radius: 12px;
+  background: var(--sd-bg);
+  opacity: 0.94;
+  font: 800 28px var(--display);
+  pointer-events: none;
+}
+.lv input[type='range'] {
+  width: 100%;
+  accent-color: var(--sd-text);
+}
+.lv input:not([type='range'], [type='file']) {
+  width: 78px;
+  padding: 5px;
+}
+.lv footer {
+  margin: 0 -16px;
+  padding: 14px 16px;
+}
+.lv footer strong {
+  margin-right: auto;
+}
+.lv footer button.lv-record {
+  background: var(--sd-record);
+  color: var(--sd-bg);
+  min-width: 135px;
+}
+.lv-lane {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  margin: 4px 0;
+}
+.lv-lane div {
+  position: relative;
+  height: 40px;
+  background: var(--sd-surface);
+}
+.lv .lv-lane button {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  min-width: 2px;
+  color: var(--sd-text);
+}
+.lv .lv-lane button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--sd-text);
+  color: var(--sd-text);
+}
+.lv-lane svg {
+  width: 100%;
+  height: 100%;
+}
+.lv-arrange .lv-row {
+  flex-wrap: wrap;
+}
+.lv-tools {
+  padding: 12px 0;
+}
+.lv [role='alert'] {
+  font-weight: bold;
+  padding: 8px;
+  background: var(--sd-well);
+}
+@media (max-height: 700px) {
+  .sb.lv,
+  .lv-deck,
+  .lv-grid aside {
+    gap: 6px;
+  }
+  .lv footer {
+    padding-block: 8px;
+  }
+  .lv-grid {
+    min-height: 330px;
+  }
+}
+@media (max-width: 760px) {
+  .lv-grid,
+  .lv-grid.lv-spare,
+  .lv-levels {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+  }
+  .lv-grid aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .lv-deck {
+    min-height: 260px;
+  }
+  .lv-row {
+    flex-wrap: wrap;
+  }
+  .lv footer {
+    position: sticky;
+    bottom: 0;
+  }
+  .lv .lv-blocks button {
+    padding: 6px;
+  }
+  .lv .lv-row input[type='range'] {
+    min-width: 70px;
+  }
+}
+.lv-fx {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+  padding: 8px;
+  border-radius: var(--sd-radius);
+  background: var(--sd-surface);
+}
+.lv-fx label,
+.lv footer label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 650;
+}
+.lv-fx input,
+.lv-fx select {
+  max-width: 100%;
+  margin: 0;
+}
+.lv .lv-fx button,
+.lv .lv-fx select {
+  font-size: 12px;
+  padding: 6px;
+}
+.lv footer label {
+  max-width: 155px;
+}
+.lv footer input[type='range'] {
+  accent-color: var(--sd-bg);
+  margin: 2px 0;
+}
+.lv footer select {
+  max-width: 20vw;
+}
+.lv-forecast {
+  border: 1px solid var(--sd-text);
+  padding: 8px;
+  border-radius: 6px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.lv:has(.lv-fx) .lv-grid {
+  min-height: 430px;
+}
+.lv .lv-grid aside {
+  justify-content: safe center;
+  overflow-y: auto;
+}
+@media (max-width: 760px) {
+  .lv footer select {
+    max-width: 45vw;
+  }
+  .lv footer label {
+    width: 135px;
+  }
+  .lv .lv-grid aside {
+    overflow: visible;
+  }
+}
+.lv-check,
+.lv-output {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.lv-check {
+  justify-content: space-between;
+}
+.lv-check p {
+  margin: 0;
+}
+.lv-output {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lv-output button {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.lv-buffer,
+.lv-drum-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.lv-drum-choice {
+  flex-direction: column;
+}
+.lv-buffer select,
+.lv-drum-choice select {
+  border: 1px solid currentColor;
+  color: inherit;
+  background: transparent;
+  border-radius: 6px;
+  padding: 5px;
+  max-width: 100%;
+}
+.lv-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 7px;
+  background: var(--sd-well);
+  font-weight: 700;
+}
+.lv-note p {
+  margin: 0;
+}
+.lv-note button {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.lv-sets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 3px;
+  list-style: none;
+}
+.lv-sets li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lv-sets li > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--sd-text);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1200px) and (min-width: 761px) {
+  .lv-deck .lv-row strong {
+    font-size: 12px;
+  }
+  .lv .lv-deck button.lv-play {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+  .lv-title h2 {
+    font-size: 15px;
+  }
+}
+.lv-title small {
+  white-space: nowrap;
+}

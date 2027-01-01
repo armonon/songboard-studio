@@ -206,7 +206,7 @@ export function ArrangePlace({
   const shown = useMemo(() => doc && fromShell(doc, assets), [doc, assets]);
   // What is sounding is written on the screen's root, for the in-app check.
   const root = useRef(null);
-  const { sources, arranged } = useSound(doc);
+  const { sources, arranged, failed } = useSound(doc);
   const transport = useTransport({
     doc,
     loop: shown?.project.loop,
@@ -232,7 +232,15 @@ export function ArrangePlace({
       root={root}
       player={transport.player}
       header={header}
-      notice={notice}
+      notice={
+        failed ? (
+          <div role="alert" className="sb-notice">
+            Could not prepare the audio. Check the source files.
+          </div>
+        ) : (
+          notice
+        )
+      }
       overlay={overlay}
       bar={{
         edits: true,

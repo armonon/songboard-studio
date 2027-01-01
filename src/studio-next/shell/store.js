@@ -335,10 +335,12 @@ export function createStore({
       return docs.filter(Boolean);
     },
 
-    /** Bytes used and allowed for this site, as the browser estimates them; or null. */
+    /** Bytes used and allowed for this site, as the browser estimates them, and whether it has
+     * agreed not to erase them when the disk fills up; or null. */
     async usage() {
-      const estimate = await globalThis.navigator?.storage?.estimate?.();
-      return estimate?.quota ? { used: estimate.usage || 0, quota: estimate.quota } : null;
+      const storage = globalThis.navigator?.storage;
+      const [estimate, kept] = await Promise.all([storage?.estimate?.(), storage?.persisted?.()]);
+      return estimate?.quota ? { used: estimate.usage || 0, quota: estimate.quota, kept } : null;
     },
   };
 }

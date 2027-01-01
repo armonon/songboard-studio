@@ -174,3 +174,27 @@
     --sbt-ruler: 18px;
   }
 }
+.sbt-live-controls {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  overflow-x: auto;
+  padding-block: 6px;
+  border-top: 1px solid var(--sd-line);
+}
+.sbt-live-controls label {
+  display: grid;
+  gap: 3px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.sbt-live-controls :is(input, select) {
+  width: 96px;
+  padding: 5px;
+  font: inherit;
+  border-radius: var(--sd-radius);
+  border: 1px solid var(--sd-line);
+  background: var(--sd-bg);
+  color: var(--sd-text);
+}

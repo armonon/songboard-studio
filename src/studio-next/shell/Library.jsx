@@ -259,7 +259,7 @@ export function Library({
             {found?.usage && (
               <p>
                 {fill(W.storage, gigabytes(found.usage.used), gigabytes(found.usage.quota))}{' '}
-                {W.onDeviceOnly}
+                {W.onDeviceOnly} {found.usage.kept === false && W.mayBeErased}
               </p>
             )}
             {!chooser && import.meta.env.VITE_STUDIO_BETA && (

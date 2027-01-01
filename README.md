@@ -1,6 +1,6 @@
 # Sattari Songboard, web studio
 
-The source of version abd49e0229. Licensed under the GNU Affero General Public License,
+The source of version f64af3cd74. Licensed under the GNU Affero General Public License,
 version 3 (LICENSE). Parts by others keep their own licences: src/studio-next/app/licence/NOTICE.md.
 The Sattari name and marks are not licensed with the code.
 

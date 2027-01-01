@@ -312,9 +312,9 @@ try {
   // ------------------------------------------------------------ what a project takes
   const made = [
     [
-      'the demo song (no recorded audio)',
+      'the starter beat (no recorded audio)',
       async (page) => {
-        await page.getByRole('button', { name: /Play a song/ }).click();
+        await page.getByRole('button', { name: /Make a beat/ }).click();
         await page.waitForURL(`${studio}/make`);
         await status(page, 'Playing');
         await pause(2500);

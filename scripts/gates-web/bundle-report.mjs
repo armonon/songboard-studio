@@ -11,7 +11,7 @@ const meta = beta ? '.local-data/studio-beta-meta' : '.local-data/studio-meta';
 
 const ALLOWED = [
   /^src\/studio\//,
-  /^src\/studio-next\/(analysis|app|cloud|engine|export|fx|guitar|instruments|make|mix|mock|project|record|shell|timeline|voice)\//,
+  /^src\/studio-next\/(analysis|app|cloud|engine|export|fx|guitar|instruments|live|make|mix|mock|project|record|shell|timeline|voice)\//,
   /^src\/studio-dsp\//,
   /^src\/labs\/(audio|canvas|clean|keybpm|lyric|pocket|split|vox)\//,
   /^src\/labs\/(LabShell\.jsx|labsSeo\.js|files\.js|labs\.css)$/,
@@ -29,6 +29,10 @@ const ALLOWED = [
 const FORBIDDEN = [
   /^src\/utils\/(checkout|inventory|fulfillment|booking|studioBooking|seo|siteMeasurement|siteMetrics|monitoring|sentryClient|shop|product|cart|staff|admin|instagram)/i,
 ];
+// Splitting songs into stems stays out of the online beta until the rights are cleared. The
+// key detector uses the Fourier transform of demucs-web (its fft.js): that is not splitting.
+const NOT_IN_BETA =
+  /^src\/(utils\/stemSeparator(Client|Engine|Model|\.worker)|studio-next\/live\/split)|demucs-web\/src\/(index|processor)\.js/;
 const SECRETS = {
   'Stripe key': /\b(sk|rk|pk)_(live|test)_[A-Za-z0-9]{10,}/,
   'Stripe webhook secret': /\bwhsec_[A-Za-z0-9]{10,}/,
@@ -82,6 +86,9 @@ for (const id of sources) {
   if (!ALLOWED.some((rule) => rule.test(clean)) || FORBIDDEN.some((rule) => rule.test(clean)))
     violations.push(`source file not allowed in the studio build: ${id}`);
 }
+if (beta)
+  for (const id of modules)
+    if (NOT_IN_BETA.test(id)) violations.push(`stem splitting in the online beta: ${id}`);
 for (const name of packages)
   if (!notice.includes(`| ${name} |`)) violations.push(`package missing from NOTICE.md: ${name}`);
 

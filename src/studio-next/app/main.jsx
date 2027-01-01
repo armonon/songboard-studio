@@ -6,6 +6,7 @@ import { ThemeProvider } from '../../context/ThemeContext';
 import { StudioAppStatus } from '../../pwa/StudioPwaUi';
 import { HOME, STUDIO_ROUTES, REDIRECTS } from './routes.js';
 import About from './About.jsx';
+import Crash from './Crash.jsx';
 import Gate from './beta/Gate.jsx';
 import '../../fonts.css';
 import '../../styles.css';
@@ -38,6 +39,7 @@ const pages = Object.entries(STUDIO_ROUTES).map(([path, load]) => {
   const beta = import.meta.env.VITE_STUDIO_BETA;
   return {
     path,
+    errorElement: <Crash />,
     element: beta ? (
       <Gate>
         <Page />
@@ -51,9 +53,10 @@ const pages = Object.entries(STUDIO_ROUTES).map(([path, load]) => {
 const router = createBrowserRouter([
   {
     element: <Shell />,
+    errorElement: <Crash />,
     children: [
       ...pages,
-      { path: '/about', element: <About /> },
+      { path: '/about', element: <About />, errorElement: <Crash /> },
       ...Object.entries(REDIRECTS).map(([path, to]) => ({
         path,
         element: <Navigate to={to} replace />,

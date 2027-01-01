@@ -27,7 +27,7 @@ import {
   unused,
 } from './archive.js';
 import { isAudioFile, readAudioFile, storeAudio, titleOf, tracksFor } from './audioFiles.js';
-import { demoDocument } from './demo.js';
+import Live from '../live/Live.jsx';
 import { Library } from './Library.jsx';
 import { MissingBox } from './MissingBox.jsx';
 import { fromMake, toMake } from './document.js';
@@ -152,7 +152,7 @@ export function App({
   const close = () => setOver(null);
   const openProject = async (id) => {
     close();
-    if (await session.open(id)) go(place ? `/${place}` : '/make');
+    if (await session.open(id)) go(place && place !== 'play' ? `/${place}` : '/make');
   };
   // ------------------------------------------------------------ files
   useEffect(() => {
@@ -314,22 +314,13 @@ export function App({
     onMakePlace: () => go('/make'),
     onMix: () => go('/mix'),
     onArrange: () => go('/arrange'),
+    onPlayMode: () => go('/play'),
     onProject: (anchor) => setOver({ kind: 'project', anchor }),
     onFreeSpace: () => setOver({ kind: 'space' }),
     onFindFiles: missing.length ? () => setOver({ kind: 'missing' }) : undefined,
     onAddFiles: addMusic,
   };
-  // "Play a song": the demo, made once and opened again while nothing has been done to it.
-  const playDemo = async () => {
-    wantSound();
-    const made = (await session.list()).find(
-      (d) => d.name === W.demoName && d.updatedAt === d.createdAt
-    );
-    if (made) await session.open(made.id);
-    else await session.create({ beat: true, name: W.demoName, make: demoDocument });
-    setAutoPlay(true);
-    go('/make');
-  };
+  const playDemo = () => go('/play/demo');
   // "Make a beat": a project nothing has been done to yet is used again, not piled up.
   const makeBeat = async () => {
     wantSound();
@@ -473,6 +464,8 @@ export function App({
     />
   );
 
+  if (place === 'play')
+    return <Live session={session} go={go} host={host} overlay={overlay} auto={page === 'demo'} />;
   if (bringing)
     return (
       <div className="sb-app-root">

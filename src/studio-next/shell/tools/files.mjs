@@ -494,9 +494,15 @@ try {
   // ------------------------------------------------------------ a beat: levels, mute, solo
   page = await fresh();
   await page.getByRole('button', { name: /Play a song/ }).click();
+  await page.waitForURL(`${base}/play/demo`);
+  await page.locator('.lv footer strong').filter({ hasText: 'Playing' }).waitFor();
+  check((await page.locator('.lv-wave').count()) === 8, 'both demo songs have four parts');
+  await page.screenshot({ path: file('live-demo.png') });
+  page = await fresh();
+  await page.getByRole('button', { name: /Make a beat/ }).click();
   await page.waitForURL(`${base}/make`);
   await status(page, 'Playing');
-  check(true, 'the demo song opens playing');
+  check(true, 'the starter beat opens playing');
   await page.screenshot({ path: file('demo.png') });
   await tab(page, 'Record').click();
   await page.waitForURL(`${base}/record`);
